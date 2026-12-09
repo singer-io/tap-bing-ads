@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.0.1
+  * Flag report streams whose `fieldExclusions` rules mean not every field can be auto-selected at once, via a top-level `selection-constraints: {disable-select-all-fields: true}` metadata entry.
+
 ## 3.0.0
   * Migrated Microsoft Advertising (Bing Ads) from SOAP SDK to REST API, removing SDK dependency.[#133](https://github.com/singer-io/tap-bing-ads/pull/133)
   * Refactored the Microsoft Advertising integration.

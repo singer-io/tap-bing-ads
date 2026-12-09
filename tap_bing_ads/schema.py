@@ -74,6 +74,13 @@ def _build_report_metadata(stream_cls, schema: Dict) -> list:
     if getattr(stream_cls, "parent", None):
         mdata = metadata.write(mdata, (), "parent-tap-stream-id", stream_cls.parent)
 
+    # Flag streams whose fieldExclusions rules mean not every field can be
+    # auto-selected at once
+    if exclusion_rules:
+        mdata = metadata.write(
+            mdata, (), "selection-constraints", {"disable-select-all-fields": True}
+        )
+
     for prop in schema.get("properties", {}):
         if prop in required_fields:
             mdata = metadata.write(mdata, ("properties", prop), "inclusion", "automatic")
