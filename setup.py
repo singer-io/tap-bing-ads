@@ -4,7 +4,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='tap-bing-ads',
-    version="3.0.0",
+    version="3.0.1",
     description='Singer.io tap for extracting data from the Microsoft Advertising (Bing Ads) REST API',
     author='Stitch',
     url='http://singer.io',
